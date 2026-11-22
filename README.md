@@ -159,3 +159,7 @@ Repositório separado: [EduGrade-backend](https://github.com/vivoeasy100/EduGrad
 | Validação UX (client-side) | Conexão direta com DB |
 | Renderização de dados da API | Processamento OCR/IA |
 | Gerenciamento de estado (UI) | Jobs em background |
+ 
+## Validacao manual 
+ 
+Antes de publicar alteracoes, teste o login, o cadastro e a navegacao. 
