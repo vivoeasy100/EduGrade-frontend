@@ -126,6 +126,25 @@ python -m http.server 8080
 # Configure CORS no backend (.env):
 # CORS_ORIGINS=["http://localhost:8080","http://127.0.0.1:8080"]
 ```
+## Fluxo de Comunicação
+
+```mermaid
+sequenceDiagram
+    participant U as Usuário (Browser)
+    participant FE as Frontend (Vanilla JS)
+    participant API as Backend (FastAPI)
+    participant Job as Worker (OCR / IA)
+
+    U->>FE: Faz login / Envia prova
+    FE->>API: POST /api/v1/imports (Fetch API)
+    API-->>FE: Retorna job_id (Processando)
+    loop Polling (progress.js)
+        FE->>API: GET /api/v1/jobs/{id}
+        API-->>FE: Status e progresso (%)
+    end
+    API-->>FE: Correção concluída
+    FE->>U: Atualiza dashboard e exibe notas
+```
 
 ## 🔗 Backend
 
